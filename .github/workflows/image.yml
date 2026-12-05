@@ -1,0 +1,19 @@
+# Builds this repo's Dockerfile into an image when a version tag is pushed,
+# using the reusable workflow from the hostit platform repo. Pushes to main do
+# not run this, and nothing here deploys anything. Checks (ci.yml) is separate
+# and unchanged.
+name: App image
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  image:
+    uses: mgelsinger/hostit/.github/workflows/app-image.yml@1271c8304e5b564db0898ad94f5d20d9ccf42208
